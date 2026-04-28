@@ -1,0 +1,20 @@
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.venv/
+
+# Go binary
+/gerryswipe
+/server
+
+# Python
+data/build/cache/
+data/build/.venv/
+*.pyc
+__pycache__/
+
+# OS
+.DS_Store
+
+# Fly.io
+fly.toml.bak

@@ -61,11 +61,9 @@ func main() {
 		}
 	})
 
-	// GET /* — static file placeholder (frontend not built yet)
-	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		w.WriteHeader(http.StatusOK)
-		w.Write([]byte("OK"))
-	})
+	// Serve static files from frontend/dist/
+	fs := http.FileServer(http.Dir("frontend/dist"))
+	mux.Handle("/", fs)
 
 	port := os.Getenv("PORT")
 	if port == "" {
