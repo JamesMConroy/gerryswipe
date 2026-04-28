@@ -1,0 +1,51 @@
+# flyctl launch added from .gitignore
+# Node
+**/frontend/node_modules
+**/frontend/dist
+**/frontend/.venv
+
+# Go binary
+gerryswipe
+server
+
+# Python
+**/data/build/cache
+**/data/build/.venv
+**/*.pyc
+**/__pycache__
+
+# OS
+**/.DS_Store
+
+# Fly.io
+**/fly.toml.bak
+
+# flyctl launch added from data/build/.venv/.gitignore
+# Created by venv; see https://docs.python.org/3/library/venv.html
+data/build/.venv/**/*
+
+# flyctl launch added from frontend/.gitignore
+# Logs
+frontend/**/logs
+frontend/**/*.log
+frontend/**/npm-debug.log*
+frontend/**/yarn-debug.log*
+frontend/**/yarn-error.log*
+frontend/**/pnpm-debug.log*
+frontend/**/lerna-debug.log*
+
+frontend/**/node_modules
+frontend/**/dist
+frontend/**/dist-ssr
+frontend/**/*.local
+
+# Editor directories and files
+frontend/**/.vscode/*
+!frontend/**/.vscode/extensions.json
+frontend/**/.idea
+frontend/**/.DS_Store
+frontend/**/*.suo
+frontend/**/*.ntvs*
+frontend/**/*.njsproj
+frontend/**/*.sln
+frontend/**/*.sw?
