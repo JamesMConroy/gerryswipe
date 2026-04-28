@@ -1,11 +1,12 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { useState, useEffect } from 'react'
-import MapView from './components/MapView'
+import DistrictCard from './components/DistrictCard'
 import type { SessionDistrict } from './types'
 import './App.css'
 
-function TestMapView() {
+function TestDistrictCard() {
   const [district, setDistrict] = useState<SessionDistrict | null>(null)
+  const [answered, setAnswered] = useState(false)
 
   useEffect(() => {
     fetch('/api/session')
@@ -14,9 +15,17 @@ function TestMapView() {
   }, [])
 
   if (!district) return <div>Loading...</div>
+  if (answered) return <div style={{ padding: '2rem' }}>Answered! is_gerrymandered was: {String(district.is_gerrymandered)}</div>
+
   return (
-    <div style={{ width: '400px', height: '400px', border: '1px solid #ccc' }}>
-      <MapView geojson={district.geojson} />
+    <div style={{ height: '600px', width: '500px', border: '1px solid #ccc' }}>
+      <DistrictCard
+        district={district}
+        onAnswer={(guess) => {
+          console.log('answer:', guess, 'correct:', guess === district.is_gerrymandered)
+          setAnswered(true)
+        }}
+      />
     </div>
   )
 }
@@ -39,7 +48,7 @@ function App() {
             <Route path="/" element={<Game />} />
             <Route path="/about" element={<About />} />
           </Routes>
-          <TestMapView />
+          <TestDistrictCard />
         </div>
         <div className="sidebar sidebar-right">Right sidebar</div>
       </div>
