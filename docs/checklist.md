@@ -32,7 +32,7 @@
 
   > **Verification checkpoint 1** — confirm items 1-3 before continuing. districts.json looks right, both servers run, map renders, proxy works.
 
-- [ ] **4. MapView component — district polygon rendering**
+- [x] **4. MapView component — district polygon rendering**
   Spec ref: `spec.md > Frontend > components/MapView.tsx`
   What to build: Create `frontend/src/components/MapView.tsx`. Props: `geojson: GeoJSON.Feature`. Renders a MapLibre GL JS map with a neutral tile layer (OpenFreeMap `https://tiles.openfreemap.org/styles/liberty` or Stadia Maps free tier — both require no API key). Overlays the district polygon as a GeoJSON source + fill layer (semi-transparent fill) + line layer (solid outline). On each render, auto-fits the map viewport to the district's bounding box using the geojson coordinates — so every district fills the view without manual adjustment. No zoom/pan controls rendered. The map fills its parent container (100% width, 100% height).
   Acceptance: Given any real district GeoJSON, MapView renders a visible colored polygon on a neutral basemap. The polygon fills the card area. No API key errors. No zoom/pan UI. Different districts display at different zoom levels appropriate to their size.

@@ -1,24 +1,24 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import { useRef, useEffect } from 'react'
-import maplibregl from 'maplibre-gl'
-import 'maplibre-gl/dist/maplibre-gl.css'
+import { useState, useEffect } from 'react'
+import MapView from './components/MapView'
+import type { SessionDistrict } from './types'
 import './App.css'
 
-function TestMap() {
-  const mapContainer = useRef<HTMLDivElement>(null)
+function TestMapView() {
+  const [district, setDistrict] = useState<SessionDistrict | null>(null)
 
   useEffect(() => {
-    if (!mapContainer.current) return
-    const map = new maplibregl.Map({
-      container: mapContainer.current,
-      style: 'https://tiles.openfreemap.org/styles/liberty',
-      center: [-98.5795, 39.8283], // center of US
-      zoom: 3
-    })
-    return () => map.remove()
+    fetch('/api/session')
+      .then(r => r.json())
+      .then(data => setDistrict(data.districts[0]))
   }, [])
 
-  return <div ref={mapContainer} style={{ width: '100%', height: '300px' }} />
+  if (!district) return <div>Loading...</div>
+  return (
+    <div style={{ width: '400px', height: '400px', border: '1px solid #ccc' }}>
+      <MapView geojson={district.geojson} />
+    </div>
+  )
 }
 
 function Game() {
@@ -39,7 +39,7 @@ function App() {
             <Route path="/" element={<Game />} />
             <Route path="/about" element={<About />} />
           </Routes>
-          <TestMap />
+          <TestMapView />
         </div>
         <div className="sidebar sidebar-right">Right sidebar</div>
       </div>
