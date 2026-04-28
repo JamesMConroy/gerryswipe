@@ -67,3 +67,22 @@
   border-radius: 6px;
   cursor: pointer;
 }
+
+.game-nav {
+  position: fixed;
+  bottom: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.8rem;
+  z-index: 50;
+}
+
+.game-nav a {
+  color: #999;
+  text-decoration: none;
+  padding: 0.25rem 0.5rem;
+}
+
+.game-nav a:hover {
+  color: #555;
+}

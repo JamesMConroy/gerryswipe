@@ -1,15 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Game from './pages/Game'
+import About from './pages/About'
 import './App.css'
-
-function About() {
-  return (
-    <div style={{ padding: '2rem', maxWidth: '600px', margin: '0 auto' }}>
-      <h1>About GerrySwipe</h1>
-      <p>About page placeholder — wired in item 9.</p>
-    </div>
-  )
-}
 
 function App() {
   return (

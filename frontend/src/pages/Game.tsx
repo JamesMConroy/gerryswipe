@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { fetchSession } from '../lib/api'
 import DistrictCard from '../components/DistrictCard'
+import EndScreen from '../components/EndScreen'
 import Sidebar from '../components/Sidebar'
 import StatsPanel from '../components/StatsPanel'
 import type { SessionDistrict, Answer, JudgedDistrict } from '../types'
@@ -21,6 +23,18 @@ export default function Game() {
       .catch(e => { setError(e.message); setLoading(false) })
   }, [])
 
+  function startNewSession() {
+    setDistricts([])
+    setCurrentIndex(0)
+    setAnswers([])
+    setJudged([])
+    setActivePanelId(null)
+    setLoading(true)
+    fetchSession()
+      .then(d => { setDistricts(d); setLoading(false) })
+      .catch(e => { setError(e.message); setLoading(false) })
+  }
+
   function handleAnswer(playerGuess: boolean) {
     const district = districts[currentIndex]
     const correct = playerGuess === district.is_gerrymandered
@@ -38,19 +52,19 @@ export default function Game() {
   if (currentIndex >= 10) {
     const score = answers.filter(a => a.correct).length
     return (
-      <div className="game-over">
-        <h2>Game Over</h2>
-        <p>{score}/10 correct</p>
-        <button onClick={() => {
-          setDistricts([])
-          setCurrentIndex(0)
-          setAnswers([])
-          setJudged([])
-          setLoading(true)
-          fetchSession()
-            .then(d => { setDistricts(d); setLoading(false) })
-            .catch(e => { setError(e.message); setLoading(false) })
-        }}>Play Again</button>
+      <div className="game-layout">
+        <div className="game-sidebar-left" />
+        <div className="game-center">
+          <EndScreen
+            score={score}
+            answers={answers}
+            onRestart={startNewSession}
+          />
+        </div>
+        <div className="game-sidebar-right" />
+        <div className="game-nav">
+          <Link to="/about">About</Link>
+        </div>
       </div>
     )
   }
@@ -79,6 +93,9 @@ export default function Game() {
           districts={judged.filter(d => d.correct)}
           onSelect={(id) => setActivePanelId(id)}
         />
+      </div>
+      <div className="game-nav">
+        <Link to="/about">About</Link>
       </div>
       <StatsPanel districtId={activePanelId} onClose={() => setActivePanelId(null)} />
     </div>

@@ -66,7 +66,7 @@
 
   > **Verification checkpoint 3** — confirm items 7-8 before continuing. Sidebars populate correctly, StatsPanel slides in with full data, active card stays visible.
 
-- [ ] **9. EndScreen + share.ts + About page**
+- [x] **9. EndScreen + share.ts + About page**
   Spec ref: `spec.md > Frontend > components/EndScreen.tsx`, `spec.md > Frontend > lib/share.ts`, `spec.md > Frontend > pages/About.tsx`
   What to build: Create `lib/share.ts` with `buildShareString(answers: Answer[]): string` — returns `"GerrySwipe X/10\n🟥🟩..."` where 🟩 = correct and 🟥 = incorrect in answer order. Create `components/EndScreen.tsx`: props `score: number`, `answers: Answer[]`, `onRestart: () => void`. Renders: "X/10" score prominently, the full share string displayed as text, a "Share" button that calls `navigator.clipboard.writeText()` and briefly shows "Copied!" feedback, a "Play again" button calling onRestart. Wire onRestart in Game.tsx to call fetchSession() and reset all session state. Replace the Game.tsx placeholder with the real EndScreen. Create `pages/About.tsx`: static page with a heading, paragraph explaining PlanScore partisan bias score and what it measures, explicit statement that bias score > 10 = gerrymandered, links to planscore.org and gerrymander.princeton.edu, and a "← Back to game" nav link. Wire the About link into App.tsx navigation.
   Acceptance: After card 10, EndScreen shows correct X/10, the emoji string matches the player's answer order (🟩 for right, 🟥 for wrong), Share copies the string to clipboard, Play again starts a fresh session. /about renders the methodology content with both external links and a back-to-game nav link.
