@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { fetchSession } from '../lib/api'
 import DistrictCard from '../components/DistrictCard'
 import Sidebar from '../components/Sidebar'
+import StatsPanel from '../components/StatsPanel'
 import type { SessionDistrict, Answer, JudgedDistrict } from '../types'
 import './Game.css'
 
@@ -12,6 +13,7 @@ export default function Game() {
   const [judged, setJudged] = useState<JudgedDistrict[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [activePanelId, setActivePanelId] = useState<string | null>(null)
 
   useEffect(() => {
     fetchSession()
@@ -59,7 +61,7 @@ export default function Game() {
         <Sidebar
           side="wrong"
           districts={judged.filter(d => !d.correct)}
-          onSelect={(id) => console.log('selected:', id)}
+          onSelect={(id) => setActivePanelId(id)}
         />
       </div>
       <div className="game-center">
@@ -75,9 +77,10 @@ export default function Game() {
         <Sidebar
           side="correct"
           districts={judged.filter(d => d.correct)}
-          onSelect={(id) => console.log('selected:', id)}
+          onSelect={(id) => setActivePanelId(id)}
         />
       </div>
+      <StatsPanel districtId={activePanelId} onClose={() => setActivePanelId(null)} />
     </div>
   )
 }
