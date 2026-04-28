@@ -52,7 +52,7 @@
 
   > **Verification checkpoint 2** — confirm items 4-6 before continuing. Cards render correctly, game loop works start to finish, no mid-game network calls.
 
-- [ ] **7. Sidebar component — judged district list**
+- [x] **7. Sidebar component — judged district list**
   Spec ref: `spec.md > Frontend > components/Sidebar.tsx`
   What to build: Create `frontend/src/components/Sidebar.tsx`. Props: `side: "wrong" | "correct"`, `districts: JudgedDistrict[]`, `onSelect: (id: string) => void`. Renders a vertical list; each item shows state name + district number. Wrong sidebar items styled red, correct sidebar items styled green. Clicking any item calls onSelect with the district ID. Wire into Game.tsx: pass incorrect answers to left Sidebar (side="wrong"), correct answers to right Sidebar (side="correct"). Both sidebars update in real time after every card judgment.
   Acceptance: After judging 3 districts, each sidebar shows the correct items in the correct colors (wrong=left red, correct=right green). Items appear in the order they were judged. Clicking a sidebar item fires onSelect (console.log the ID for now). Sidebars update immediately after each card flip with no re-fetch.

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { fetchSession } from '../lib/api'
 import DistrictCard from '../components/DistrictCard'
+import Sidebar from '../components/Sidebar'
 import type { SessionDistrict, Answer, JudgedDistrict } from '../types'
 import './Game.css'
 
@@ -53,20 +54,29 @@ export default function Game() {
   }
 
   return (
-    <div className="game-active">
-      <div className="game-card-container">
-        <DistrictCard
-          key={districts[currentIndex].id}
-          district={districts[currentIndex]}
-          onAnswer={handleAnswer}
+    <div className="game-layout">
+      <div className="game-sidebar-left">
+        <Sidebar
+          side="wrong"
+          districts={judged.filter(d => !d.correct)}
+          onSelect={(id) => console.log('selected:', id)}
         />
       </div>
-      {/* Sidebar placeholders — will be replaced in item 7 */}
-      <div className="sidebar-wrong-placeholder">
-        Wrong: {judged.filter(d => !d.correct).length}
+      <div className="game-center">
+        <div className="game-card-container">
+          <DistrictCard
+            key={districts[currentIndex].id}
+            district={districts[currentIndex]}
+            onAnswer={handleAnswer}
+          />
+        </div>
       </div>
-      <div className="sidebar-correct-placeholder">
-        Correct: {judged.filter(d => d.correct).length}
+      <div className="game-sidebar-right">
+        <Sidebar
+          side="correct"
+          districts={judged.filter(d => d.correct)}
+          onSelect={(id) => console.log('selected:', id)}
+        />
       </div>
     </div>
   )
